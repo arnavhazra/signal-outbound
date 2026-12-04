@@ -94,7 +94,7 @@ export function WaterfallStage({
         <div className="min-w-0 rounded-xl border border-line bg-panel/80 p-4 md:p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <div className="label">Waterfall run · wf_{prospect.id}_1017</div>
+              <div className="label">Waterfall run · waterfall {prospect.id} · 1017</div>
               <h3 className="mt-1 font-serif text-2xl italic">{prospect.accountName}</h3>
               <p className="mt-1 text-sm text-mute">
                 {prospect.decisionMaker}, {prospect.title} · {prospect.email}

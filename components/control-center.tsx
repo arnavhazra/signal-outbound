@@ -207,7 +207,7 @@ export function ControlCenter() {
             <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
           </span>
           <Activity className="h-4 w-4" aria-hidden />
-          Loop live · 4 stages armed
+          Demo mode · 4 stages armed
         </div>
       </header>
 
@@ -319,7 +319,7 @@ export function ControlCenter() {
       </section>
 
       <footer className="mt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-mute">
-        <p>Signal Outbound · enrichment payloads are recorded runs · the diff, reply classifier, and calendar check execute here.</p>
+        <p>Demo mode · add API keys in .env for live execution. Enrichment payloads are recorded runs; verification executes locally.</p>
         <p className="font-mono">/api/health</p>
       </footer>
     </main>
