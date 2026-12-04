@@ -46,7 +46,7 @@ export function PipelineStage({
     { id: "agent", label: "Sub-agent", state: inspection.source === "live" ? "done" : "wait" },
     { id: "cal", label: inspection.raw_api_response.provider, state: shownRaw.calendar_event_id ? "done" : "hold" },
     { id: "diff", label: "Payload diff", state: loading ? "wait" : advance ? "done" : "hold" },
-    { id: "book", label: "MEETING_BOOKED", state: advance ? "done" : "hold" },
+    { id: "book", label: "Meeting booked", state: advance ? "done" : "hold" },
   ];
 
   return (
@@ -54,10 +54,10 @@ export function PipelineStage({
       <figure className="rounded-xl border border-lime/30 bg-lime/5 px-4 py-4">
         <figcaption className="label">State verification gate</figcaption>
         <blockquote className="mt-2 max-w-3xl font-serif text-xl leading-snug italic md:text-2xl">
-          A lead does not advance on the agent&apos;s summary. The claimed calendar_event_id must match the raw calendar
-          provider payload before status flips to MEETING_BOOKED.
+          A lead does not advance on the agent&apos;s summary. The claimed calendar event id must match the raw calendar
+          provider payload before status flips to meeting booked.
         </blockquote>
-        <p className="mt-2 text-sm text-mute">Applied here to calendar_event_id before a lead can become MEETING_BOOKED.</p>
+        <p className="mt-2 text-sm text-mute">Applied here to the calendar event id before a lead can become meeting booked.</p>
       </figure>
 
       <div className="flex flex-wrap items-center gap-2">
@@ -109,7 +109,7 @@ export function PipelineStage({
           <h3 className="mt-1 text-lg">{inspection.label}</h3>
         </div>
         <div aria-live="polite" className={cx("stamp", advance ? "pass" : "block")}>
-          {loading ? "Checking" : lead}
+          {loading ? "Checking" : lead.toLowerCase().replaceAll("_", " ")}
         </div>
       </div>
 
@@ -121,9 +121,9 @@ export function PipelineStage({
           onChange={(event) => onStrip(event.target.checked)}
         />
         <span>
-          <span className="font-medium">Strip calendar_event_id from the raw response.</span>
+          <span className="font-medium">Strip the calendar event id from the raw response.</span>
           <span className="block text-mute">
-            The agent still claims MEETING_BOOKED. The diff should refuse to advance the lead.
+            The agent still claims the meeting is booked. The diff should refuse to advance the lead.
           </span>
         </span>
       </label>
@@ -155,11 +155,11 @@ export function PipelineStage({
           <tbody>
             {(result?.diffs ?? []).map((row) => (
               <tr key={row.field} className="border-t border-line align-top">
-                <td className="px-3 py-2 font-mono text-xs">{row.field}</td>
+                <td className="px-3 py-2 font-mono text-xs">{row.field.replaceAll("_", " ")}</td>
                 <td className="px-3 py-2 font-mono text-xs">{row.claim}</td>
                 <td className="px-3 py-2 font-mono text-xs">{row.raw}</td>
                 <td className="px-3 py-2">
-                  <div className={row.match ? "text-mint" : "text-coral"}>{row.match ? "MATCH" : "MISMATCH"}</div>
+                  <div className={row.match ? "text-mint" : "text-coral"}>{row.match ? "Match" : "Mismatch"}</div>
                   <div className="text-xs text-mute">{row.note}</div>
                 </td>
               </tr>

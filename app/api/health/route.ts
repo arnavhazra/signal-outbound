@@ -1,12 +1,9 @@
-import { corsHeaders, options } from "@/lib/http";
+import { json, options } from "@/lib/http";
 
 export const dynamic = "force-dynamic";
 
 export function GET() {
-  return Response.json(
-    { status: "ok", service: "signal-outbound", stages: 4 },
-    { headers: corsHeaders },
-  );
+  return json({ status: "ok", service: "signal-outbound", stages: 4 });
 }
 
 export function OPTIONS() {
